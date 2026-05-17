@@ -4,7 +4,8 @@
 method by Marcaccioli and Livan, which was originally implemented in MATLAB. 
 With this implementation, you can easily use the method in python workflows.
 
-  Marcaccioli, R., Livan, G. A Pólya urn approach to information filtering in complex networks. Nat Commun 10, 745 (2019). https://doi.org/10.1038/s41467-019-08667-3
+
+    Marcaccioli, R., Livan, G. A Pólya urn approach to information filtering in complex networks. Nat Commun 10, 745 (2019). https://doi.org/10.1038/s41467-019-08667-3
 
 
 
@@ -46,8 +47,6 @@ Main entry points:
   computing p-values.
 
 ## Command Line
-
-With a dense adjacency matrix:
 
 ```bash
 polya-urn-py network.csv \
