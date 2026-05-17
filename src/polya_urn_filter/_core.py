@@ -6,7 +6,7 @@ from typing import Iterable, Optional
 
 import numpy as np
 from scipy import optimize, sparse, stats
-from scipy.special import betaln, digamma, gammaln, gamma
+from scipy.special import digamma, gamma
 from tqdm.auto import tqdm
 
 
@@ -292,17 +292,9 @@ def _exact_tail_values(
 
 def _exact_tail(job: tuple[int, float, float, float, float]) -> tuple[int, float]:
     pos, w, s, k, a = job
-    x = np.arange(0, int(round(w)), dtype=float)
     A = 1.0 / a
     B = (k - 1.0) / a
-    log_terms = (
-        gammaln(s + 1.0)
-        + betaln(x + A, s - x + B)
-        - gammaln(x + 1.0)
-        - gammaln(s - x + 1.0)
-        - betaln(A, B)
-    )
-    return pos, float(1.0 - np.sum(np.exp(log_terms)))
+    return pos, float(stats.betabinom.sf(int(round(w)) - 1, int(round(s)), A, B))
 
 
 def _estimate_a(graph: _PreparedGraph, progress: bool) -> float:
@@ -374,10 +366,4 @@ def _polya_pdf(w: np.ndarray, s: np.ndarray, k: np.ndarray, a: float) -> np.ndar
 
     A = 1.0 / a
     B = (k - 1.0) / a
-    return np.exp(
-        gammaln(s + 1.0)
-        + betaln(w + A, s - w + B)
-        - gammaln(w + 1.0)
-        - gammaln(s - w + 1.0)
-        - betaln(A, B)
-    )
+    return stats.betabinom.pmf(w, s, A, B)
